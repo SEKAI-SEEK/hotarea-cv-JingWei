@@ -47,6 +47,23 @@ python -m hotarea_cv detect --image path/to/ui.png --output path/to/ui.candidate
 
 candidate detector 会保留 `score`、`source` 和 `reasons`，例如主动弹窗层、细小碎片或文本行样式等证据。它只给出可复核的建议，不会写回正式 annotation。
 
+## 启动 Jingwei 本地标注前端
+
+安装完成后，在仓库根目录运行以下命令。它会启动本地 detector 服务并自动打开 Jingwei 标注前端：
+
+```bash
+python -m hotarea_cv.server \
+  --annotator-dir apps/annotator \
+  --dataset-root ./data \
+  --open-browser
+```
+
+浏览器地址为 `http://127.0.0.1:8765/`。请不要直接双击 `apps/annotator/index.html`：在 `file://` 页面中，前端无法调用本地 detector。
+
+Windows 用户也可以双击仓库根目录的 `启动 hotarea-cv 标注平台.cmd`。它调用同一条可移植 Python 命令；服务运行期间请保持命令窗口打开。原开发电脑上的同名桌面快捷方式只是这一启动方式的本地入口，不适合直接复制到其他电脑。
+
+这条命令启动的是标注前端和 OpenCV candidate detector，不会加载或下载任何 `best.pt` 模型权重。
+
 ## 模型分发
 
 本公开 MIT 仓库不分发 `clickable-v0-v2.0-frozen` 的权重文件，也不包含任何第三方模型代码。这样可以保持代码许可证边界清晰，并避免将第三方训练框架产生的权重混入 MIT 发布物。

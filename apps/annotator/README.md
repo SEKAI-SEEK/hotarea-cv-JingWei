@@ -30,6 +30,8 @@ http://127.0.0.1:8765/
 
 默认端口为 8765。不要直接双击 `index.html`，`file://` 页面无法调用本地 detector。
 
+Windows 用户也可以双击仓库根目录的 `启动 hotarea-cv 标注平台.cmd`；它调用同一条可移植 Python 命令。原开发电脑上的同名桌面快捷方式只是这一启动方式的本地入口，不应直接复制到其他电脑。
+
 ## Jingwei Moment
 
 - 拖入或选择单张 PNG、JPG、WebP UI 截图；公开版不提供内置示例图片。
