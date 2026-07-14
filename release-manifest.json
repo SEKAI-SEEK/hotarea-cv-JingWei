@@ -1,0 +1,15 @@
+{
+  "release_name": "clickable-v0-v2.0-frozen",
+  "release_status": "completed_and_frozen",
+  "model_artifact": {
+    "included": false,
+    "reason": "The public repository is MIT source-only and does not redistribute model weights."
+  },
+  "public_data_policy": {
+    "training_images_included": false,
+    "annotations_included": false,
+    "private_evaluation_assets_included": false,
+    "cloud_logs_included": false,
+    "model_weights_included": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "image": {
+    "path": "examples/screenshots/example-home.png",
+    "width": 390,
+    "height": 844
+  },
+  "items": [
+    {
+      "id": "start_button",
+      "class": "button",
+      "scene_type": "home_screen",
+      "interactive": true,
+      "action": "tap",
+      "visual_bbox": {
+        "x": 96,
+        "y": 612,
+        "width": 198,
+        "height": 54
+      },
+      "hit_bbox": {
+        "x": 84,
+        "y": 604,
+        "width": 222,
+        "height": 70
+      },
+      "issue_type": "none",
+      "quality": "draft",
+      "notes": "hit_bbox 比 visual_bbox 稍大，用于体现移动端推荐点击热区可向外扩展。"
+    },
+    {
+      "id": "settings_icon",
+      "class": "icon_button",
+      "scene_type": "home_screen",
+      "interactive": true,
+      "action": "tap",
+      "visual_bbox": {
+        "x": 334,
+        "y": 48,
+        "width": 28,
+        "height": 28
+      },
+      "hit_bbox": {
+        "x": 322,
+        "y": 36,
+        "width": 52,
+        "height": 52
+      },
+      "issue_type": "edge_risk",
+      "quality": "draft",
+      "notes": "视觉图标较小，推荐点击热区更大；后续 validate 可检查是否过于贴边。"
+    }
+  ],
+  "metadata": {
+    "created_by": "hotarea-cv-example",
+    "created_at": "2026-06-25T00:00:00Z",
+    "updated_at": "2026-06-25T00:00:00Z",
+    "schema": "schemas/annotation.schema.json"
+  }
+}

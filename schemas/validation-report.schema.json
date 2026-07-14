@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hotarea-cv.dev/schemas/validation-report.schema.json",
+  "title": "hotarea-cv validation report",
+  "description": "annotation JSON 的规则检查报告。Validator 只报告问题，不自动修正数据。",
+  "$comment": "查询关键词：validation report schema、validate、error、warning、只报告不修复",
+  "type": "object",
+  "required": [
+    "version",
+    "image",
+    "summary",
+    "results",
+    "metadata"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "image": {
+      "$ref": "#/$defs/imageRef"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "results": {
+      "type": "array",
+      "description": "逐条校验结果。空数组表示未发现问题。",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "imageRef": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "annotation_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "errors",
+        "warnings",
+        "infos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "infos": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "单个校验问题。path 指向 annotation JSON 中的问题位置。",
+      "$comment": "查询关键词：missing_field、bbox_out_of_bounds、bbox_too_small、bbox_overlap、edge_risk、hit_visual_offset",
+      "required": [
+        "severity",
+        "code",
+        "message",
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "机器可读问题码，例如 missing_field、bbox_out_of_bounds、bbox_too_small。"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "人类可读问题说明。"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "JSON Pointer 或类似路径，指向问题字段。"
+        },
+        "item_id": {
+          "type": "string",
+          "description": "相关 annotation item id。全局问题可省略。"
+        },
+        "bbox_kind": {
+          "type": "string",
+          "enum": [
+            "visual_bbox",
+            "hit_bbox",
+            "candidate_bbox"
+          ],
+          "description": "相关 bbox 类型。"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "created_by",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "created_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "schema": {
+          "type": "string",
+          "const": "schemas/validation-report.schema.json"
+        }
+      }
+    }
+  }
+}

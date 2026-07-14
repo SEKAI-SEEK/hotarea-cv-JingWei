@@ -1,0 +1,42 @@
+# 操作系统和编辑器临时文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Node / Python 依赖目录
+node_modules/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# 构建输出和覆盖率
+dist/
+build/
+coverage/
+
+# 本地临时数据。正式示例应放在 examples/ 下并显式提交。
+tmp/
+*.tmp
+
+# 本地数据、训练与推理输出不提交。发布模型在 models/ 中显式跟踪。
+datasets/raw/
+datasets/processed/
+training-ready-v1/
+training-runs/
+data/
+outputs/
+predictions/
+models/*.pt
+models/*.onnx
+models/*.engine
+*.candidates.json
+*.overlay.png
+*.validation-report.json
+
+# 本地环境变量
+.env
+.env.*
+output/

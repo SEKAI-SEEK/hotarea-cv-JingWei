@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hotarea-cv.dev/schemas/candidates.schema.json",
+  "title": "hotarea-cv candidates file",
+  "description": "OpenCV 或其他辅助检测流程输出的候选框文件。candidates 只能作为参考，不能覆盖正式 visual_bbox 或 hit_bbox。",
+  "$comment": "查询关键词：candidates schema、OpenCV candidates、候选区、不能覆盖 hit_bbox、不能覆盖 visual_bbox",
+  "type": "object",
+  "required": [
+    "version",
+    "image",
+    "candidates",
+    "metadata"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "image": {
+      "$ref": "#/$defs/imageRef"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "imageRef": {
+      "type": "object",
+      "required": [
+        "path",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "description": "候选框不是正式标注。后续必须由人工确认后才可能转为 visual_bbox 或 hit_bbox。",
+      "required": [
+        "id",
+        "bbox",
+        "score",
+        "source",
+        "reasons"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "候选置信度，仅用于排序和人工参考。"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "候选来源，例如 opencv_contour、opencv_color、template_match、manual_import。"
+        },
+        "reasons": {
+          "type": "array",
+          "description": "产生该候选框的可复核原因。",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "bbox": {
+      "type": "object",
+      "$comment": "查询关键词：candidate bbox、原始像素坐标",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "created_by",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "created_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "schema": {
+          "type": "string",
+          "const": "schemas/candidates.schema.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hotarea-cv.dev/schemas/annotation.schema.json",
+  "title": "hotarea-cv annotation file",
+  "description": "一个 annotation JSON 文件对应一张 UI 图片，保存人工确认的 visual_bbox 与 hit_bbox。",
+  "$comment": "查询关键词：annotation schema、visual_bbox、hit_bbox、人工标注、图片原始像素坐标、OpenCV candidates 不能覆盖正式标注",
+  "type": "object",
+  "required": [
+    "version",
+    "image",
+    "items",
+    "metadata"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "annotation schema 版本。后续如有破坏性变化必须升级版本。"
+    },
+    "image": {
+      "$ref": "#/$defs/image"
+    },
+    "items": {
+      "type": "array",
+      "description": "一张图片中的人工标注对象列表。",
+      "items": {
+        "$ref": "#/$defs/annotationItem"
+      },
+      "uniqueItems": true
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "description": "被标注图片的基础信息。width/height 必须是原始图片像素尺寸。",
+      "required": [
+        "path",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "图片相对路径或本地路径。示例阶段可使用占位路径。"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "原始图片宽度，单位是像素。"
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "原始图片高度，单位是像素。"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "可选图片哈希，用于后续数据集去重和追踪。"
+        }
+      }
+    },
+    "annotationItem": {
+      "type": "object",
+      "description": "单个可交互对象的人工标注。visual_bbox 与 hit_bbox 必须分开保存。",
+      "$comment": "查询关键词：items[].visual_bbox、items[].hit_bbox、class、scene_type、issue_type、quality",
+      "required": [
+        "id",
+        "class",
+        "scene_type",
+        "interactive",
+        "action",
+        "visual_bbox",
+        "hit_bbox",
+        "issue_type",
+        "quality",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
+          "description": "同一 annotation 文件内稳定唯一的对象 id。"
+        },
+        "class": {
+          "type": "string",
+          "minLength": 1,
+          "description": "对象类别，例如 button、tab、link、icon_button、slider。"
+        },
+        "scene_type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "场景类型，例如 menu、home_screen、dialog、game_hud、checkout。"
+        },
+        "interactive": {
+          "type": "boolean",
+          "description": "该对象是否可交互。"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "description": "推荐点击或交互动作，例如 tap、click、drag、toggle、open。"
+        },
+        "visual_bbox": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/bbox"
+            }
+          ],
+          "description": "用户视觉上看到的按钮或可点击元素范围。必须由人工确认，不能由 candidates 自动覆盖。"
+        },
+        "hit_bbox": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/bbox"
+            }
+          ],
+          "description": "推荐或实际可点击热区。可以不同于 visual_bbox，必须由人工确认，不能由 OpenCV candidates 自动覆盖。"
+        },
+        "issue_type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "标注对象相关问题类型。正常样本可使用 none；问题样本可使用 too_small、misaligned、overlap、edge_risk 等。"
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved",
+            "rejected"
+          ],
+          "description": "人工标注质量状态。"
+        },
+        "notes": {
+          "type": "string",
+          "description": "人工备注。没有备注时使用空字符串。"
+        }
+      }
+    },
+    "bbox": {
+      "type": "object",
+      "description": "bbox 使用图片原始像素坐标，不使用百分比。",
+      "$comment": "查询关键词：bbox 格式、x、y、width、height、原始像素",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "description": "bbox 左上角 x 坐标，单位是像素。"
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "description": "bbox 左上角 y 坐标，单位是像素。"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "bbox 宽度，单位是像素。"
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "bbox 高度，单位是像素。"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "标注文件元信息，便于后续数据集追踪。",
+      "required": [
+        "created_by",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "创建标注的人或工具。"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "标注文件创建时间，ISO 8601。"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "标注文件最后更新时间，ISO 8601。"
+        },
+        "schema": {
+          "type": "string",
+          "const": "schemas/annotation.schema.json",
+          "description": "当前 annotation 文件对应的 schema 路径。"
+        }
+      }
+    }
+  }
+}

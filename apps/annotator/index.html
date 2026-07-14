@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8fd" />
+    <title>hotarea-cv powered by Jingwei</title>
+    <script>if (new URLSearchParams(location.search).get("from") === "moment") document.documentElement.classList.add("from-moment-pending");</script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-cluster">
+        <a class="jingwei-logo" href="./" aria-label="Jingwei 经纬首页">
+          <img src="./assets/jingwei-logo.png" alt="Jingwei 经纬" />
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="product-brand">
+          <strong>hotarea-cv</strong>
+          <span>powered by <b>Jingwei</b></span>
+        </div>
+      </div>
+
+      <div class="brand-slogan">
+        <strong>Jingwei maps where action happens.</strong>
+        <span>经纬，标定行动发生之处。</span>
+      </div>
+
+      <div class="header-controls">
+        <a class="header-link" href="./moment.html" title="返回 Jingwei Moment 简单模式">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg>
+          <span>简单模式</span>
+        </a>
+        <div class="model-chip" title="当前默认视觉模型">
+          <span>模型</span>
+          <strong>Jingwei Nano</strong>
+        </div>
+        <div id="runtimeStatus" class="runtime-status is-checking" aria-live="polite">
+          <i aria-hidden="true"></i>
+          <span id="runtimeStatusText">正在检查</span>
+        </div>
+        <a class="header-link" href="./README.md" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 11h6M9 15h6"/></svg>
+          <span>文档</span>
+        </a>
+        <button class="header-link" type="button" data-workspace-target="commandPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M8 3v4M16 3v4M8 17h8M6 11h12v10H6z"/></svg>
+          <span>快捷键</span>
+        </button>
+        <button class="header-link" type="button" data-panel-target="toolsPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.7-1.7.9-1.9-2.1-2.1-1.9.9-1.7-.7L10.5 2h-3l-.7 2.3-1.7.7-1.9-.9-2.1 2.1.9 1.9-.7 1.7-2 .7v3l2 .7.7 1.7-.9 1.9 2.1 2.1 1.9-.9 1.7.7.7 2.3h3l.7-2.3 1.7-.7 1.9.9 2.1-2.1-.9-1.9.7-1.7z"/></svg>
+          <span>设置</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="workbench" class="workbench">
+      <nav class="tool-rail" aria-label="hotarea-cv 工具导航">
+        <div class="rail-primary">
+          <button class="rail-item is-active" type="button" data-workspace-target="canvasPanel" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M8 4v3M16 4v3M8 17v3M16 17v3"/></svg>
+            <span>检测</span>
+          </button>
+          <button class="rail-item" type="button" data-panel-target="toolsPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 10-10 4 4L8 20H4z"/><path d="m12 8 4 4M15 5l2-2 4 4-2 2"/></svg>
+            <span>标注</span>
+          </button>
+          <button class="rail-item" type="button" data-panel-target="datasetPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c0-2 3.6-4 8-4s8 2 8 4-3.6 4-8 4-8-2-8-4Z"/><path d="M4 7v5c0 2 3.6 4 8 4s8-2 8-4V7M4 12v5c0 2 3.6 4 8 4s8-2 8-4v-5"/></svg>
+            <span>数据集</span>
+          </button>
+          <button class="rail-item" type="button" data-panel-target="validationPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v5c0 4.6-3.1 7.6-8 9-4.9-1.4-8-4.4-8-9V7z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>
+            <span>质检</span>
+          </button>
+          <button class="rail-item" type="button" data-panel-target="validationPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            <span>报告</span>
+          </button>
+          <button class="rail-item" type="button" data-panel-target="toolsPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg>
+            <span>导出</span>
+          </button>
+          <button class="rail-item" type="button" data-panel-target="toolsPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.7-1.7.9-1.9-2.1-2.1-1.9.9-1.7-.7L10.5 2h-3l-.7 2.3-1.7.7-1.9-.9-2.1 2.1.9 1.9-.7 1.7-2 .7v3l2 .7.7 1.7-.9 1.9 2.1 2.1 1.9-.9 1.7.7.7 2.3h3l.7-2.3 1.7-.7 1.9.9 2.1-2.1-.9-1.9.7-1.7z"/></svg>
+            <span>设置</span>
+          </button>
+        </div>
+        <div class="rail-footer">
+          <span id="railRuntime" class="rail-runtime"><i aria-hidden="true"></i>本地模式</span>
+          <span>v0.3.0</span>
+        </div>
+      </nav>
+
+      <aside id="commandPanel" class="chat-panel" aria-label="Jingwei 命令助手">
+        <div class="chat-heading">
+          <div>
+            <span class="eyebrow">COMMAND ASSISTANT</span>
+            <h1>想检测什么？</h1>
+          </div>
+          <span class="router-badge" title="确定性命令路由，不执行自由 Shell">规则路由</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+          <article class="message assistant-message">
+            <span class="message-avatar" aria-hidden="true">J</span>
+            <div class="message-bubble">
+              <p>你好，我是 Jingwei 工作台助手，可以调用本地 detector 检测当前图片。</p>
+              <p class="message-hint">告诉我想检测的对象，或输入 candidates。检测结果仍需人工确认。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="quick-actions" aria-label="快捷命令">
+          <button type="button" data-chat-command="选择图片">选择图片</button>
+          <button type="button" data-chat-command="检测这张图">检测这张图</button>
+          <button type="button" data-chat-command="检测所有按钮">检测所有按钮</button>
+          <button type="button" data-chat-command="显示质检图">显示质检图</button>
+          <button type="button" data-chat-command="运行质检">运行质检</button>
+        </div>
+
+        <form id="chatForm" class="chat-composer">
+          <label class="sr-only" for="chatInput">输入命令</label>
+          <textarea id="chatInput" rows="1" maxlength="120" placeholder="输入消息或指令…" autocomplete="off"></textarea>
+          <button type="submit" aria-label="发送命令">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 16-8-5 16-3-7-8-1Z"/><path d="m12 13 8-9"/></svg>
+          </button>
+        </form>
+
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.8 2.8 8.1 7 10 4.2-1.9 7-5.2 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span><strong>隐私保障</strong> · 所有处理在本地完成，不上传图片</span>
+        </div>
+        <details class="command-reference">
+          <summary>查看支持的指令</summary>
+          <p>选择图片、检测图片、显示或隐藏复核图、导出复核图、运行质检、加载或下载 JSON。</p>
+        </details>
+      </aside>
+
+      <section id="canvasPanel" class="canvas-panel" aria-label="图片检测画布">
+        <div class="canvas-toolbar">
+          <div class="image-meta">
+            <span class="toolbar-kicker">图像</span>
+            <strong id="imageName">未选择图片</strong>
+            <span id="imageSize">0 × 0</span>
+          </div>
+          <div class="canvas-actions">
+            <button id="toggleChatButton" class="compact-action command-toggle" type="button" aria-controls="commandPanel" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8M8 13h5"/></svg>
+              <span>命令</span>
+            </button>
+            <label class="button compact-action" for="imageInput">选择图片</label>
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            <button id="generateCandidatesButton" class="button-primary compact-action" type="button">开始检测</button>
+          </div>
+        </div>
+
+        <div class="canvas-status-row">
+          <span class="model-running"><i aria-hidden="true"></i>Jingwei Nano</span>
+          <div id="statusText" class="status-text">请选择图片开始检测</div>
+        </div>
+
+        <div id="stageWrap" class="stage-wrap">
+          <div id="momentEntryBadge" class="moment-entry-badge" hidden><b>MOMENT → WORKBENCH</b><span>正在保持图像坐标与选中候选</span></div>
+          <div class="empty-canvas" aria-hidden="true">
+            <span class="empty-icon">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7 16 4-4 3 3 2-2 2 3"/><circle cx="9" cy="9" r="1"/></svg>
+            </span>
+            <strong>主图片工作区</strong>
+            <span>选择 PNG、JPG 或 WebP 图片，Jingwei 将在原始像素坐标中生成 candidates。</span>
+          </div>
+          <div id="stage" class="stage" aria-label="标注画布">
+            <img id="sourceImage" alt="待检测图片" />
+            <svg id="overlay" class="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+
+        <div class="overlay-legend" aria-label="检测框图例">
+          <span class="legend-title">状态图例</span>
+          <span class="legend-item"><i class="legend-swatch candidate-pending" aria-hidden="true"></i>待确认 candidate</span>
+          <span class="legend-item"><i class="legend-swatch candidate-accepted" aria-hidden="true"></i>已确认</span>
+          <span class="legend-item"><i class="legend-swatch candidate-adjusted" aria-hidden="true"></i>人工调整</span>
+          <span class="legend-item"><i class="legend-swatch selected" aria-hidden="true"></i>当前选中</span>
+          <span class="legend-item"><i class="legend-swatch candidate-ignored" aria-hidden="true"></i>已忽略</span>
+          <span class="legend-item"><i class="legend-swatch visual" aria-hidden="true"></i>visual_bbox</span>
+          <span class="legend-item"><i class="legend-swatch hit" aria-hidden="true"></i>hit_bbox</span>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="检测结果与人工复核">
+        <div class="inspector-heading">
+          <div>
+            <span class="eyebrow">REVIEW</span>
+            <h2>检测结果</h2>
+          </div>
+          <button class="text-action" type="button" data-panel-target="toolsPanel">导出结果</button>
+        </div>
+
+        <section class="panel-section candidate-section">
+          <div class="section-title">
+            <div>
+              <h2>Candidates</h2>
+              <p>Jingwei Nano · detector 输出，不会覆盖正式标注</p>
+            </div>
+            <span id="candidateCount" class="count-badge">0</span>
+          </div>
+          <div id="candidateList" class="item-list" role="list"></div>
+          <div id="candidateSummary" class="candidate-summary" aria-live="polite">尚未运行检测。</div>
+        </section>
+
+        <section class="panel-section action-section">
+          <div class="section-title compact-title">
+            <div>
+              <h2>当前对象</h2>
+              <p>人工确认后才进入 annotation</p>
+            </div>
+            <span id="selectionState">未选择</span>
+          </div>
+          <div id="candidateActions" class="action-grid">
+            <button id="acceptCandidateButton" class="action-primary" type="button">确认建议</button>
+            <button id="adjustCandidateButton" type="button">矫正后确认</button>
+            <label>忽略原因<select id="ignoreReason"><option value="false_positive">误识别</option><option value="decorative">装饰元素</option><option value="duplicate">重复候选</option><option value="too_small">尺寸过小</option><option value="other">其他</option></select></label>
+            <button id="ignoreCandidateButton" type="button">忽略候选</button>
+          </div>
+          <div id="annotationActions" class="action-grid annotation-actions">
+            <button id="syncHitButton" type="button">同步 hit_bbox</button>
+            <button class="expand-button" type="button" data-expand="6">扩大 6px</button>
+            <button class="expand-button" type="button" data-expand="10">扩大 10px</button>
+            <button class="expand-button" type="button" data-expand="15">扩大 15px</button>
+          </div>
+        </section>
+
+        <details id="annotationPanel" class="panel-section collapsible-panel">
+          <summary class="section-title compact-title">
+            <div><h2>人工标注</h2><p>visual_bbox / hit_bbox 分开管理</p></div>
+            <span id="annotationCount" class="count-badge">0</span>
+          </summary>
+          <div id="annotationList" class="item-list" role="list"></div>
+        </details>
+
+        <details id="fieldsPanel" class="panel-section collapsible-panel">
+          <summary class="section-title compact-title"><h2>标注字段</h2><span>展开编辑</span></summary>
+          <form id="annotationForm" class="item-form">
+            <label>标注 ID<input id="fieldId" name="id" autocomplete="off" readonly /></label>
+            <label>类型<select id="fieldClass" name="class"></select></label>
+            <label class="notes-field">显示文字<input id="fieldLabel" name="label" autocomplete="off" /></label>
+            <label>文字类型<select id="fieldLabelType" name="label_type"></select></label>
+            <label>页面类型<select id="fieldSceneType" name="scene_type"></select></label>
+            <label>是否可点击<select id="fieldInteractive" name="interactive"><option value="true">是</option><option value="false">否</option></select></label>
+            <label>点击动作<select id="fieldAction" name="action"></select></label>
+            <label>问题类型<select id="fieldIssueType" name="issue_type"></select></label>
+            <label>标注质量<select id="fieldQuality" name="quality"></select></label>
+            <label class="notes-field">备注<textarea id="fieldNotes" name="notes" rows="3"></textarea></label>
+          </form>
+          <div id="hints" class="hints"></div>
+        </details>
+
+        <details id="validationPanel" class="panel-section collapsible-panel validation-section">
+          <summary class="section-title compact-title"><h2>规则质检</h2><span>只报告，不修改</span></summary>
+          <div class="validation-actions">
+            <button id="runValidationButton" class="action-primary" type="button">运行质检</button>
+            <button id="exportValidationButton" type="button">导出 JSON</button>
+            <button id="exportValidationMarkdownButton" type="button">导出中文报告</button>
+          </div>
+          <div id="validationSummary" class="validation-summary"><span>错误 0</span><span>警告 0</span><span>提示 0</span></div>
+          <div class="validation-narrative"><h3>质检总结</h3><div id="validationNarrative">尚未运行质检。</div></div>
+          <div class="validation-list-title">问题列表</div>
+          <div id="validationList" class="validation-list" role="list"></div>
+        </details>
+
+        <details id="toolsPanel" class="panel-section collapsible-panel tool-panel">
+          <summary class="section-title compact-title"><h2>标注与导出工具</h2><span>矩形框 · 拖拽 · 调整</span></summary>
+          <div class="tool-grid">
+            <label class="button" for="jsonInput">加载标注 JSON</label>
+            <input id="jsonInput" type="file" accept="application/json,.json" hidden />
+            <button id="downloadButton" type="button">下载标注 JSON</button>
+            <button id="newAnnotationButton" type="button">新建标注</button>
+            <button id="deleteAnnotationButton" type="button">删除当前标注</button>
+            <button id="clearButton" class="danger-action" type="button">清空当前标注</button>
+            <button id="showOverlayButton" type="button">显示复核图</button>
+            <button id="hideOverlayButton" type="button">隐藏复核图</button>
+            <button id="exportOverlayButton" type="button">导出复核图</button>
+          </div>
+          <div class="mode-switch" aria-label="绘制模式">
+            <span>绘制模式</span>
+            <label><input type="radio" name="drawMode" value="visual_bbox" checked />visual_bbox</label>
+            <label><input type="radio" name="drawMode" value="hit_bbox" />hit_bbox</label>
+          </div>
+        </details>
+
+        <details id="datasetPanel" class="panel-section collapsible-panel dataset-panel">
+          <summary class="section-title compact-title"><h2>数据集管理</h2><span>本地数据集</span></summary>
+          <div class="dataset-controls">
+            <button id="selectDatasetRootButton" type="button">选择根目录</button>
+            <button id="restoreDatasetRootButton" type="button">恢复上次目录</button>
+            <label>场景<select id="datasetSceneSelect"></select></label>
+            <button id="importDatasetImageButton" type="button">导入新图片</button>
+            <button id="saveDatasetAnnotationButton" class="action-primary" type="button">保存到数据集</button>
+          </div>
+          <div class="dataset-meta"><span id="datasetRootState">当前数据集：未选择</span><span id="datasetSampleState">当前样本：未导入</span></div>
+        </details>
+
+        <details id="jsonPanel" class="panel-section json-section">
+          <summary class="section-title compact-title"><h2>结构化 JSON</h2><span>查看结果</span></summary>
+          <textarea id="jsonPreview" readonly spellcheck="false"></textarea>
+        </details>
+      </aside>
+    </main>
+
+    <script src="./chat-intents.js"></script>
+    <script src="./app.js"></script>
+    <script src="./chat.js"></script>
+  </body>
+</html>
