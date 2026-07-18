@@ -1,4 +1,4 @@
-# hotarea-cv经纬（jingwei）
+# 经纬（jingwei）
 
 `clickable-v0-v2.0-frozen`项目是一个**持续更新中**的目标检测模型。
 
