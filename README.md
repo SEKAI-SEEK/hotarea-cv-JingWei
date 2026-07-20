@@ -1,55 +1,111 @@
-# 经纬（jingwei）
+<div align="center">
+  <img src="./docs/assets/readme/banner.png" alt="hotarea-cv Jingwei 概念 Banner" width="100%">
 
-`clickable-v0-v2.0-frozen`项目是一个**持续更新中**的目标检测模型。
+  <h1>hotarea-cv · Jingwei</h1>
+  <p><strong>经纬，标定行动发生之处。</strong></p>
+  <p>面向 UI 可点击区域的 OpenCV 辅助检测、人工标注与只读质检工具。</p>
 
-它提供用于人工复核的 annotation-first 工具和单类别 `clickable` 模型的配套接口。它不会执行点击，也不会替代人决定一个界面元素的真实意图。
+  <p><strong>简体中文</strong> · <a href="./README_EN.md">English</a></p>
 
-## 请注意！！！为什么 UI 标注必须保留人的判断
+  <p>
+    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/actions/workflows/ci.yml"><img src="./docs/assets/badges/ci.svg" alt="查看 CI 状态"></a>
+    <a href="./LICENSE"><img src="./docs/assets/badges/license.svg" alt="MIT License"></a>
+    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/stargazers"><img src="./docs/assets/badges/stars.svg" alt="查看 Stars"></a>
+    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/issues"><img src="./docs/assets/badges/issues.svg" alt="查看 Issues"></a>
+    <img src="./docs/assets/badges/python.svg" alt="Python 3.11+">
+    <img src="./docs/assets/badges/opencv.svg" alt="OpenCV 4.10+">
+  </p>
+</div>
 
-UI 标注有一种天然的复杂性：视觉上相同的元素，不一定表达相同的交互意图。
+> Banner 是产品概念视觉，不代表真实检测结果或精度；下方截图来自本仓库当前本地应用。CI、Stars 与 Issues 徽章只链接实时页面，不固化或伪造状态与数量。
 
-你永远无法判断界面上的一颗星星到底是装饰品还是一扇门；一个看起来像按钮的卡片可能整块可点，也可能只有右上角图标可点。很多时候，它们都被当做“彩蛋”来出现，尤其是很多“字”，仅从像素出发，任何模型都无法可靠知道设计者在这个具体界面里赋予了它什么含义。
+## 项目简介
 
-AI 可以帮助我们更快地提出 candidates、发现漏框、整理复核图；但 `visual_bbox`、`hit_bbox` 和“是否可点击”的最终事实，仍由人确认。本项目把这条界限写进数据格式和工具行为中：候选框永远不能自动覆盖人工标注。
+本仓库是 `clickable-v0-v2.0-frozen` 对应的 **source-only 公开发布包**，包含 annotation-first 工具、OpenCV candidate detector、JSON Schema、本地 Jingwei 标注界面和自动化测试。公开仓库不包含模型权重、权重校验值、训练截图、人工标注、私有评估素材、云端日志、内部训练清单或第三方模型代码。
 
-## 包含内容
+相关模型只预测一个视觉类别 `clickable`：训练阶段经人工确认、视觉上可交互的 UI 区域。它是候选生成器，不是 UI 自动化系统，也不能证明截图背后的真实点击目标。
 
-- `src/`：OpenCV 辅助 candidate detector、标注校验、overlay 与 CLI。
-- `schemas/`：稳定的 annotation、candidate、validation report JSON Schema。
-- `apps/annotator/`：本地人工标注界面。
-- `tests/`：工具与数据边界的自动化测试。
+一颗星星可能是装饰，也可能是隐藏入口；一张卡片可能整块可点，也可能只有角落图标可点。像素相似性只能提供证据，不能替代设计意图。因此本项目始终保持：
 
-本公开包不包含训练截图、人工标注、私有评估素材、云端日志、内部训练清单或模型权重。
+- `visual_bbox`：视觉上看到的按钮、控件或可点击元素范围。
+- `hit_bbox`：推荐或实际点击热区，与视觉范围分开保存。
+- `candidates`：OpenCV 或模型提出、等待人工复核的候选区域。
+- `overlay`：叠加 visual、hit、candidate 和校验提示的复核图。
 
-## 核心概念
+`visual_bbox` 与 `hit_bbox` 都使用原图像素坐标 `{ "x", "y", "width", "height" }`。一份 annotation JSON 对应一张图片，候选框永远不能自动覆盖人工标注。
 
-- `visual_bbox`：用户视觉上看到的按钮、控件或可点击元素范围。
-- `hit_bbox`：推荐或实际可点击热区；它与视觉范围分开保存。
-- `candidates`：由 OpenCV 或模型提出、等待人工复核的候选区域。
-- `overlay`：叠加 visual、hit、candidate 与校验提示的复核图。
+## 演示
 
-`visual_bbox` 和 `hit_bbox` 都使用原图像素坐标 `{ "x", "y", "width", "height" }`。一个 annotation JSON 对应一张图片。
+```text
+UI screenshot
+    ↓
+OpenCV candidate detection
+    ↓  candidates.json（待复核）
+Human review / dual-box annotation
+    ↓  annotation.json（人工确认）
+Read-only validation + overlay
+```
 
-## 安装与使用
+单图检测命令：
+
+```bash
+hotarea-cv detect \
+  --image path/to/ui.png \
+  --output path/to/ui.candidates.json
+```
+
+Detector 会保留 `score`、`source` 和 `reasons`，包括主动弹窗层、细小碎片、文本行样式等可解释证据。这些 reason 不代表交互动作，也不会写回正式 annotation。
+
+## 截图
+
+<div align="center">
+  <img src="./docs/assets/readme/jingwei-moment.png" alt="Jingwei Moment 当前本地界面" width="100%">
+  <p><sub>Jingwei Moment：单图本地处理，不接入云端 LLM，结果需人工复核。</sub></p>
+  <img src="./docs/assets/readme/annotation-workbench.png" alt="Jingwei 专业标注工作台当前界面" width="100%">
+  <p><sub>专业工作台：候选检测、人工确认、双框标注、只读质检和导出保持分区。</sub></p>
+</div>
+
+## 核心功能
+
+| 能力 | 当前行为 | 边界 |
+| --- | --- | --- |
+| OpenCV candidate detector | 单图生成候选框与可解释 reasons | 不读取或修改正式 annotation |
+| Jingwei Moment | 本地导入 PNG、JPG、WebP 并查看候选解释 | 不接入云端 LLM，不伪造进度 |
+| 专业标注工作台 | 编辑 visual/hit bbox、标签、场景和复核状态 | 正式标注必须由人确认 |
+| Validator | 输出 error、warning、info 与结构化报告 | 只读，不自动修复 |
+| Overlay | 可视化 visual、hit、candidate 与 warning | 不改变标注事实 |
+| CLI | 提供 `detect`、`validate` 和只读 `benchmark` 命令 | 公开包不附带私有 benchmark 数据 |
+| 发布边界 | 提供代码、schema、测试和通用文档 | 不分发模型权重、私有数据或内部材料 |
+
+详细概念见[视觉范围与点击热区](./docs/concepts/visual-vs-hit-bbox.md)和[能力扩展边界](./docs/architecture/capability-extension-boundaries.md)。
+
+## 快速开始
 
 要求 Python 3.11 或更高版本。
 
 ```bash
+git clone https://github.com/PowellWells/hotarea-cv-JingWei.git
+cd hotarea-cv-JingWei
 python -m pip install -e ".[dev]"
-hotarea-cv detect --image path/to/ui.png --output path/to/ui.candidates.json
+hotarea-cv --help
 ```
 
-也可以通过模块入口运行：
+也可以使用模块入口：
 
 ```bash
 python -m hotarea_cv detect --image path/to/ui.png --output path/to/ui.candidates.json
 ```
 
-candidate detector 会保留 `score`、`source` 和 `reasons`，例如主动弹窗层、细小碎片或文本行样式等证据。它只给出可复核的建议，不会写回正式 annotation。
+只读校验 annotation：
 
-## 启动 Jingwei 本地标注前端
+```bash
+hotarea-cv validate \
+  --annotation path/to/ui.annotation.json \
+  --image path/to/ui.png \
+  --output path/to/ui.report.json
+```
 
-安装完成后，在仓库根目录运行以下命令。它会启动本地 detector 服务并自动打开 Jingwei 标注前端：
+启动本地标注界面：
 
 ```bash
 python -m hotarea_cv.server \
@@ -58,31 +114,60 @@ python -m hotarea_cv.server \
   --open-browser
 ```
 
-浏览器地址为 `http://127.0.0.1:8765/`。请不要直接双击 `apps/annotator/index.html`：在 `file://` 页面中，前端无法调用本地 detector。
+默认地址为 `http://127.0.0.1:8765/`。不要直接双击 `apps/annotator/index.html`，`file://` 页面无法调用本地 detector。Windows 用户也可双击仓库根目录的 `启动 hotarea-cv 标注平台.cmd`。该服务只启动标注前端和 OpenCV detector，不加载或下载任何 `best.pt` 权重。详见[本地部署说明](./docs/deployment/local-annotator.md)。
 
-Windows 用户也可以双击仓库根目录的 `启动 hotarea-cv 标注平台.cmd`。它调用同一条可移植 Python 命令；服务运行期间请保持命令窗口打开。原开发电脑上的同名桌面快捷方式只是这一启动方式的本地入口，不适合直接复制到其他电脑。
+## 项目结构
 
-这条命令启动的是标注前端和 OpenCV candidate detector，不会加载或下载任何 `best.pt` 模型权重。
+```text
+apps/annotator/          Jingwei Moment 与专业标注工作台
+src/hotarea_cv/          detector、validator、server 与 CLI
+schemas/                 annotation、candidates、validation report schema
+examples/                通用 annotation 示例
+tests/                   工具、契约与数据边界测试
+docs/concepts/           visual/hit 双框概念
+docs/architecture/       能力扩展边界
+docs/deployment/         本地运行与 CloudBase 状态
+docs/project/            云资源与合规说明
+MODEL_CARD.md            冻结模型用途与分发边界
+PUBLIC_RELEASE.md        公开发布审查记录
+release-manifest.json    机器可读发布清单
+```
 
-## 模型分发
+## CloudBase 配置
 
-本公开 MIT 仓库不分发 `clickable-v0-v2.0-frozen` 的权重文件，也不包含任何第三方模型代码。这样可以保持代码许可证边界清晰，并避免将第三方训练框架产生的权重混入 MIT 发布物。
+**当前公开版本未接入 CloudBase**：没有环境 ID、密钥、云函数、云托管、数据库或对象存储配置，本地应用也不依赖云端 LLM。使用现有功能不需要创建 CloudBase 账号或提交任何云凭据。
 
-即使在本地接入模型，输出也只能作为 `clickable` 候选区域；不能把它当作实际点击坐标或产品交互事实。
+未来如需接入，必须先定义静态前端、Python detector API、身份鉴权、数据隔离、存储、保留和删除边界，凭据只能由环境变量或密钥管理系统注入。详见 [CloudBase 状态](./docs/deployment/cloudbase.md)和[云资源清单](./docs/project/cloud-resources.md)。
 
-## 项目边界
+## 检查命令
 
-- 不是 UI 自动化框架，也不会控制第三方应用。
-- 不是 Playwright、Appium 或 SikuliX 的替代品。
-- 不把自动候选当作人工确认的 `visual_bbox` 或 `hit_bbox`。
-- 不随模型发布训练图片、用户数据或评估集。
+```bash
+python -m ruff check .
+python -m pytest -q
+```
 
-详见 [视觉范围与点击热区](docs/concepts/visual-vs-hit-bbox.md) 和 [能力扩展边界](docs/architecture/capability-extension-boundaries.md)。
+GitHub Actions 还会检查公开发布必需文件并解析关键 JSON。README 不预先声称测试通过状态，请以本地输出和 [CI 页面](https://github.com/PowellWells/hotarea-cv-JingWei/actions/workflows/ci.yml)为准。
 
-## 版本状态
+## 路线图
 
-`clickable-v0-v2.0-frozen` 已完成并冻结。公开发布内容和模型分发边界见 [MODEL_CARD.md](MODEL_CARD.md)、[THIRD_PARTY_NOTICE.md](THIRD_PARTY_NOTICE.md) 与 [PUBLIC_RELEASE.md](PUBLIC_RELEASE.md)。
+1. 保持 `clickable-v0-v2.0-frozen` 公开快照与发布清单一致。
+2. 稳定 annotation schema、visual/hit 双框语义和人工复核边界。
+3. 持续修复本地标注、只读校验与 OpenCV candidates 的可复现问题。
+4. 完善安全、第三方许可和 source-only 发布审计。
+5. 任何未来模型或权重分发都必须经过独立许可证、数据和隐私审查。
+
+## 贡献方式
+
+欢迎提交聚焦单一模块、可复核且附带验收结果的 Issue 或 Pull Request。开始前请阅读：
+
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
+- [`SECURITY.md`](./SECURITY.md)
+- [`CHANGELOG.md`](./CHANGELOG.md)
+- [`MODEL_CARD.md`](./MODEL_CARD.md)
+- [`THIRD_PARTY_NOTICE.md`](./THIRD_PARTY_NOTICE.md)
+- [`docs/project/compliance.md`](./docs/project/compliance.md)
 
 ## License
 
-[MIT](LICENSE)
+仓库自身源代码与文档采用 [MIT License](./LICENSE)。该许可证不授予任何外部模型权重、数据集、截图或第三方框架的使用与再分发权。
