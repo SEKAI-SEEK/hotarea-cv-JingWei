@@ -1,12 +1,14 @@
-# hotarea-cv 本地检测助手
+# Jingwei / 经纬本地检测与标注助手
 
-本目录是 hotarea-cv 主工作区内的本地浏览器前端。它使用纯 HTML、CSS、JavaScript 实现，不需要前端构建步骤。根地址默认打开面向首次用户的 Jingwei Moment；`index.html` 保留现有专业工作台。
+本目录是 Jingwei / 经纬的本地浏览器前端。它使用纯 HTML、CSS、JavaScript 实现，不需要前端构建步骤。根地址默认打开面向首次用户的 Jingwei Moment；`index.html` 保留现有专业工作台。
 
 左侧对话界面使用确定性命令路由和本地 intent 问答，不接入大模型或云端 LLM API。匹配顺序为“项目命令 → FAQ/日常问答 → 兜底”；只有白名单项目命令能调用本地操作，Python/OpenCV detector 只输出 candidates。
 
 ## 品牌与模型命名
 
-- 产品体系：`hotarea-cv powered by Jingwei`。
+- 产品品牌：`Jingwei / 经纬`。
+- 产品方向：`Visual Perception & Interaction Intelligence`。
+- 生态定位：`XUANSHU AI — Perception`。
 - Jingwei（经纬）负责识别 UI 可点击区域、交互控件和热区。
 - 当前默认模型：`Jingwei Nano`。
 - 第一代正式模型：`Jingwei 1`。
@@ -30,7 +32,7 @@ http://127.0.0.1:8765/
 
 默认端口为 8765。不要直接双击 `index.html`，`file://` 页面无法调用本地 detector。
 
-Windows 用户也可以双击仓库根目录的 `启动 hotarea-cv 标注平台.cmd`；它调用同一条可移植 Python 命令。原开发电脑上的同名桌面快捷方式只是这一启动方式的本地入口，不应直接复制到其他电脑。
+Windows 用户也可以双击仓库根目录的 `启动 Jingwei 经纬标注平台.cmd`；它调用同一条可移植 Python 命令。旧文件名 `启动 hotarea-cv 标注平台.cmd` 仅作为兼容入口保留。
 
 ## Jingwei Moment
 

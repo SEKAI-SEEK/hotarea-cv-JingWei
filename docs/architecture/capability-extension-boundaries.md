@@ -4,7 +4,7 @@
 >
 > 查询关键词：能力接口、扩展边界、InferenceBackend、PostProcessor、ReviewGate、Geometry、Provenance
 
-本文为 hotarea-cv 预留按能力扩展的边界，使未来模型可以服务 UI 热区之外的视觉任务，同时不改变当前 annotation-first MVP 的定位。
+本文为 Jingwei / 经纬预留按能力扩展的边界，使未来模型可以服务 UI 热区之外的视觉任务，同时不改变当前 annotation-first MVP 的定位。`hotarea_cv` 包名和相关内部接口作为兼容契约继续保留。
 
 ## 当前约束
 

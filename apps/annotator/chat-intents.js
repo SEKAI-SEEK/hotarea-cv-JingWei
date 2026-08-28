@@ -115,7 +115,7 @@
       category: "conversations",
       exact: ["hotarea-cv"],
       includes: ["hotarea-cv是什么", "介绍项目", "项目是做什么的", "这个项目"],
-      responses: ["hotarea-cv 是一个面向 UI 点击热区识别、人工复核、标注和验证的本地工具。"],
+      responses: ["Jingwei（经纬）是 XUANSHU AI 的感知产品，专注于视觉感知与交互智能；hotarea-cv 是为兼容既有生态而保留的原始项目与工具名称。"],
     },
     {
       id: "model_intro",

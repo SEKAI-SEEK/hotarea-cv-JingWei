@@ -1964,7 +1964,7 @@ async function discardBackendRun() {
 
 async function requestLatestDetectorRun() {
   if (window.location.protocol === "file:") {
-    throw new Error("当前页面未连接本地后端，请通过“启动 hotarea-cv 标注平台”打开。");
+    throw new Error("当前页面未连接本地后端，请通过“启动 Jingwei 经纬标注平台”打开。");
   }
   if (!state.imageFile) {
     throw new Error("缺少当前图片文件，请重新选择或导入图片。");

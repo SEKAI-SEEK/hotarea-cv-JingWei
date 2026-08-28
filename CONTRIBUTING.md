@@ -2,9 +2,9 @@
 
 [中文](#中文) · [English](#english)
 
-hotarea-cv-JingWei 是 source-only 公开发布仓库。贡献应保持 annotation-first、人工复核优先和公开发布边界清晰；一个 Pull Request 应尽量只解决一个问题。
+Jingwei / 经纬是 XUANSHU AI 的 Perception 产品仓库。贡献应保持 annotation-first、人工复核优先和公开发布边界清晰；一个 Pull Request 应尽量只解决一个问题。
 
-hotarea-cv-JingWei is a source-only public release. Contributions must preserve annotation-first, human-reviewed behavior and clear release boundaries. A pull request should normally solve one focused problem.
+Jingwei is the Perception product repository in XUANSHU AI. Contributions must preserve annotation-first, human-reviewed behavior and clear release boundaries. A pull request should normally solve one focused problem.
 
 ## 中文
 
@@ -17,8 +17,8 @@ hotarea-cv-JingWei is a source-only public release. Contributions must preserve 
 要求 Python 3.11 或更高版本。
 
 ```bash
-git clone https://github.com/PowellWells/hotarea-cv-JingWei.git
-cd hotarea-cv-JingWei
+git clone https://github.com/PowellWells/jingwei.git
+cd jingwei
 python -m pip install -e ".[dev]"
 python -m ruff check .
 python -m pytest -q
@@ -57,8 +57,8 @@ Choose one primary area: schema/examples, annotation platform, overlay, validato
 Python 3.11 or later is required.
 
 ```bash
-git clone https://github.com/PowellWells/hotarea-cv-JingWei.git
-cd hotarea-cv-JingWei
+git clone https://github.com/PowellWells/jingwei.git
+cd jingwei
 python -m pip install -e ".[dev]"
 python -m ruff check .
 python -m pytest -q

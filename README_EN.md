@@ -1,27 +1,45 @@
 <div align="center">
-  <img src="./docs/assets/readme/banner.png" alt="hotarea-cv Jingwei concept banner" width="100%">
+  <img src="./apps/annotator/assets/jingwei-logo.png" alt="Jingwei" width="420">
 
-  <h1>hotarea-cv · Jingwei</h1>
-  <p><strong>Jingwei maps where action happens.</strong></p>
-  <p>OpenCV-assisted detection, human annotation, and read-only quality checks for clickable UI regions.</p>
+  <h1>Jingwei / 经纬</h1>
+  <p><strong>Visual Perception &amp; Interaction Intelligence</strong></p>
+  <p><strong>XUANSHU AI — Perception</strong></p>
 
   <p><a href="./README.md">简体中文</a> · <strong>English</strong></p>
 
   <p>
-    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/actions/workflows/ci.yml"><img src="./docs/assets/badges/ci.svg" alt="View CI status"></a>
+    <a href="https://github.com/PowellWells/jingwei/actions/workflows/ci.yml"><img src="./docs/assets/badges/ci.svg" alt="View CI status"></a>
     <a href="./LICENSE"><img src="./docs/assets/badges/license.svg" alt="MIT License"></a>
-    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/stargazers"><img src="./docs/assets/badges/stars.svg" alt="View stars"></a>
-    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/issues"><img src="./docs/assets/badges/issues.svg" alt="View issues"></a>
+    <a href="https://github.com/PowellWells/jingwei/stargazers"><img src="./docs/assets/badges/stars.svg" alt="View stars"></a>
+    <a href="https://github.com/PowellWells/jingwei/issues"><img src="./docs/assets/badges/issues.svg" alt="View issues"></a>
     <img src="./docs/assets/badges/python.svg" alt="Python 3.11+">
     <img src="./docs/assets/badges/opencv.svg" alt="OpenCV 4.10+">
   </p>
 </div>
 
-> The banner is a product concept, not a measured detector result. The screenshots below come from this repository's current local application. CI, stars, and issues badges link to live pages without freezing or inventing a status or count.
+> The screenshots below come from this repository's current local application. CI, stars, and issues badges link to live pages without freezing or inventing a status or count.
 
 ## Overview
 
-This repository is the **source-only public release** associated with `clickable-v0-v2.0-frozen`. It contains annotation-first tooling, an OpenCV candidate detector, JSON schemas, the local Jingwei annotation UI, and automated tests. It intentionally excludes model weights, weight checksums, training screenshots, human annotations, private evaluation assets, cloud logs, internal training manifests, and third-party model code.
+Jingwei is the perception product in XUANSHU AI, focused on **Visual Perception & Interaction Intelligence**. This repository contains annotation-first tooling, an OpenCV candidate detector, JSON schemas, the local Moment and professional annotation interfaces, and automated tests. It intentionally excludes model weights, weight checksums, training screenshots, human annotations, private evaluation assets, cloud logs, internal training manifests, and third-party model code.
+
+### Origin & Compatibility
+
+Hotarea CV is Jingwei's original project name, technical starting point, and current core foundation; it is no longer a separate product line. To preserve ecosystem compatibility, the Python package `hotarea_cv`, the `hotarea-cv` distribution and CLI, Schema IDs and versions, internal APIs, detector IDs, storage keys, and JSON contracts remain unchanged for now.
+
+Historical releases such as `clickable-v0-v2.0-frozen`, existing tags, the CHANGELOG, and the MODEL_CARD retain their original meaning. The brand migration does not alter Candidate Detection, Moment, Annotator, Validator, or the semantics of `visual_bbox` and `hit_bbox`.
+
+### XUANSHU AI ecosystem
+
+```text
+Jingwei — Perception
+Hetu    — Predictive World Model
+Gongshu — Embodied Action
+
+Jingwei → Hetu → Gongshu
+```
+
+This describes a future ecosystem relationship; it does not claim that the three products currently form a completed end-to-end integration.
 
 The associated model predicts one visual class, `clickable`: UI regions confirmed as visually interactive during the release training process. It is a candidate generator, not a UI automation system or proof of an application's real hit targets.
 
@@ -84,8 +102,8 @@ See [visual versus hit bounds](./docs/concepts/visual-vs-hit-bbox.md) and [capab
 Python 3.11 or later is required.
 
 ```bash
-git clone https://github.com/PowellWells/hotarea-cv-JingWei.git
-cd hotarea-cv-JingWei
+git clone https://github.com/PowellWells/jingwei.git
+cd jingwei
 python -m pip install -e ".[dev]"
 hotarea-cv --help
 ```
@@ -114,7 +132,7 @@ python -m hotarea_cv.server \
   --open-browser
 ```
 
-The default address is `http://127.0.0.1:8765/`. Do not open `apps/annotator/index.html` directly: a `file://` page cannot call the detector. Windows users may run `启动 hotarea-cv 标注平台.cmd` from the repository root. The service starts only the annotation UI and OpenCV detector; it does not load or download any `best.pt` weight. See the [local deployment guide](./docs/deployment/local-annotator.md).
+The default address is `http://127.0.0.1:8765/`. Do not open `apps/annotator/index.html` directly: a `file://` page cannot call the detector. Windows users may run `启动 Jingwei 经纬标注平台.cmd` from the repository root. The service starts only the annotation UI and OpenCV detector; it does not load or download any `best.pt` weight. See the [local deployment guide](./docs/deployment/local-annotator.md).
 
 ## Project structure
 
@@ -146,7 +164,7 @@ python -m ruff check .
 python -m pytest -q
 ```
 
-GitHub Actions also checks required public-release files and parses key JSON. This README does not pre-claim a passing result; use local output and the [CI page](https://github.com/PowellWells/hotarea-cv-JingWei/actions/workflows/ci.yml) as the source of truth.
+GitHub Actions also checks required public-release files and parses key JSON. This README does not pre-claim a passing result; use local output and the [CI page](https://github.com/PowellWells/jingwei/actions/workflows/ci.yml) as the source of truth.
 
 ## Roadmap
 

@@ -279,7 +279,7 @@ def serve(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="启动 hotarea-cv 本地标注平台后端。")
+    parser = argparse.ArgumentParser(description="启动 Jingwei / 经纬本地标注平台后端。")
     parser.add_argument("--annotator-dir", type=Path, required=True)
     parser.add_argument("--dataset-root", type=Path, required=True)
     parser.add_argument("--host", default="127.0.0.1")

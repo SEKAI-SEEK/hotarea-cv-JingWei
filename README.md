@@ -1,27 +1,45 @@
 <div align="center">
-  <img src="./docs/assets/readme/banner.png" alt="hotarea-cv Jingwei 概念 Banner" width="100%">
+  <img src="./apps/annotator/assets/jingwei-logo.png" alt="Jingwei 经纬" width="420">
 
-  <h1>hotarea-cv · Jingwei</h1>
-  <p><strong>经纬，标定行动发生之处。</strong></p>
-  <p>面向 UI 可点击区域的 OpenCV 辅助检测、人工标注与只读质检工具。</p>
+  <h1>Jingwei / 经纬</h1>
+  <p><strong>Visual Perception &amp; Interaction Intelligence</strong></p>
+  <p><strong>XUANSHU AI — Perception</strong></p>
 
   <p><strong>简体中文</strong> · <a href="./README_EN.md">English</a></p>
 
   <p>
-    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/actions/workflows/ci.yml"><img src="./docs/assets/badges/ci.svg" alt="查看 CI 状态"></a>
+    <a href="https://github.com/PowellWells/jingwei/actions/workflows/ci.yml"><img src="./docs/assets/badges/ci.svg" alt="查看 CI 状态"></a>
     <a href="./LICENSE"><img src="./docs/assets/badges/license.svg" alt="MIT License"></a>
-    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/stargazers"><img src="./docs/assets/badges/stars.svg" alt="查看 Stars"></a>
-    <a href="https://github.com/PowellWells/hotarea-cv-JingWei/issues"><img src="./docs/assets/badges/issues.svg" alt="查看 Issues"></a>
+    <a href="https://github.com/PowellWells/jingwei/stargazers"><img src="./docs/assets/badges/stars.svg" alt="查看 Stars"></a>
+    <a href="https://github.com/PowellWells/jingwei/issues"><img src="./docs/assets/badges/issues.svg" alt="查看 Issues"></a>
     <img src="./docs/assets/badges/python.svg" alt="Python 3.11+">
     <img src="./docs/assets/badges/opencv.svg" alt="OpenCV 4.10+">
   </p>
 </div>
 
-> Banner 是产品概念视觉，不代表真实检测结果或精度；下方截图来自本仓库当前本地应用。CI、Stars 与 Issues 徽章只链接实时页面，不固化或伪造状态与数量。
+> 下方截图来自本仓库当前本地应用。CI、Stars 与 Issues 徽章只链接实时页面，不固化或伪造状态与数量。
 
 ## 项目简介
 
-本仓库是 `clickable-v0-v2.0-frozen` 对应的 **source-only 公开发布包**，包含 annotation-first 工具、OpenCV candidate detector、JSON Schema、本地 Jingwei 标注界面和自动化测试。公开仓库不包含模型权重、权重校验值、训练截图、人工标注、私有评估素材、云端日志、内部训练清单或第三方模型代码。
+Jingwei / 经纬是 XUANSHU AI 的感知产品，方向为 **Visual Perception & Interaction Intelligence**。本仓库包含 annotation-first 工具、OpenCV candidate detector、JSON Schema、本地 Moment 与专业标注界面，以及自动化测试。公开仓库不包含模型权重、权重校验值、训练截图、人工标注、私有评估素材、云端日志、内部训练清单或第三方模型代码。
+
+### Origin & Compatibility
+
+Hotarea CV 是 Jingwei 的原始项目名称、技术起点和现有核心基础，不再作为独立产品线。为兼容既有生态，Python 包 `hotarea_cv`、distribution 与 CLI 名称 `hotarea-cv`、Schema ID/version、内部 API、detector ID、storage key 和 JSON 数据契约暂时继续保留。
+
+历史发布 `clickable-v0-v2.0-frozen`、既有 tags、CHANGELOG 与 MODEL_CARD 保持原义；品牌迁移不改变 Candidate Detection、Moment、Annotator、Validator 或 `visual_bbox` / `hit_bbox` 语义。
+
+### XUANSHU AI 生态
+
+```text
+Jingwei — Perception
+Hetu    — Predictive World Model
+Gongshu — Embodied Action
+
+Jingwei → Hetu → Gongshu
+```
+
+上图描述未来生态关系，不表示三个产品当前已经完成真实端到端集成。
 
 相关模型只预测一个视觉类别 `clickable`：训练阶段经人工确认、视觉上可交互的 UI 区域。它是候选生成器，不是 UI 自动化系统，也不能证明截图背后的真实点击目标。
 
@@ -84,8 +102,8 @@ Detector 会保留 `score`、`source` 和 `reasons`，包括主动弹窗层、�
 要求 Python 3.11 或更高版本。
 
 ```bash
-git clone https://github.com/PowellWells/hotarea-cv-JingWei.git
-cd hotarea-cv-JingWei
+git clone https://github.com/PowellWells/jingwei.git
+cd jingwei
 python -m pip install -e ".[dev]"
 hotarea-cv --help
 ```
@@ -114,7 +132,7 @@ python -m hotarea_cv.server \
   --open-browser
 ```
 
-默认地址为 `http://127.0.0.1:8765/`。不要直接双击 `apps/annotator/index.html`，`file://` 页面无法调用本地 detector。Windows 用户也可双击仓库根目录的 `启动 hotarea-cv 标注平台.cmd`。该服务只启动标注前端和 OpenCV detector，不加载或下载任何 `best.pt` 权重。详见[本地部署说明](./docs/deployment/local-annotator.md)。
+默认地址为 `http://127.0.0.1:8765/`。不要直接双击 `apps/annotator/index.html`，`file://` 页面无法调用本地 detector。Windows 用户也可双击仓库根目录的 `启动 Jingwei 经纬标注平台.cmd`。该服务只启动标注前端和 OpenCV detector，不加载或下载任何 `best.pt` 权重。详见[本地部署说明](./docs/deployment/local-annotator.md)。
 
 ## 项目结构
 
@@ -146,7 +164,7 @@ python -m ruff check .
 python -m pytest -q
 ```
 
-GitHub Actions 还会检查公开发布必需文件并解析关键 JSON。README 不预先声称测试通过状态，请以本地输出和 [CI 页面](https://github.com/PowellWells/hotarea-cv-JingWei/actions/workflows/ci.yml)为准。
+GitHub Actions 还会检查公开发布必需文件并解析关键 JSON。README 不预先声称测试通过状态，请以本地输出和 [CI 页面](https://github.com/PowellWells/jingwei/actions/workflows/ci.yml)为准。
 
 ## 路线图
 

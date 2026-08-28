@@ -14,7 +14,7 @@ python -m hotarea_cv.server \
   --open-browser
 ```
 
-默认监听 `127.0.0.1:8765`。Windows 用户也可双击根目录的 `启动 hotarea-cv 标注平台.cmd`；原开发电脑上的桌面快捷方式不是可移植发布物。
+默认监听 `127.0.0.1:8765`。Windows 用户也可双击根目录的 `启动 Jingwei 经纬标注平台.cmd`；旧文件名仅作为兼容入口保留，原开发电脑上的桌面快捷方式不是可移植发布物。
 
 上传单图最大 50 MB。Detector 运行结果先保存在后端内存，默认 600 秒后过期；执行导出后写入：
 
@@ -38,7 +38,7 @@ python -m hotarea_cv.server \
   --open-browser
 ```
 
-The default listener is `127.0.0.1:8765`. Windows users may run `启动 hotarea-cv 标注平台.cmd`; a desktop shortcut from the original development machine is not a portable release artifact.
+The default listener is `127.0.0.1:8765`. Windows users may run `启动 Jingwei 经纬标注平台.cmd`; the old filename remains only as a compatibility entry point, and a desktop shortcut from the original development machine is not a portable release artifact.
 
 One uploaded image may be at most 50 MB. Detector runs stay in backend memory and expire after 600 seconds by default. Export writes:
 

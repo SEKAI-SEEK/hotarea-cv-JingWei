@@ -2,7 +2,7 @@
 
 > 查询关键词：visual_bbox、hit_bbox、视觉范围、点击热区、人工确认
 
-`visual_bbox` 和 `hit_bbox` 是 hotarea-cv 的核心数据对象。二者必须分开记录，不能混用。
+`visual_bbox` 和 `hit_bbox` 是 Jingwei / 经纬的核心数据对象。为兼容历史生态，既有 Schema ID、version 和 JSON 字段名称保持不变。二者必须分开记录，不能混用。
 
 ## visual_bbox
 
